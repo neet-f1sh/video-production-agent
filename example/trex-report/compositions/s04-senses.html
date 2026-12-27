@@ -1,0 +1,125 @@
+<template>
+  <style>
+    @import url("compositions/shared.css");
+    #root{position:absolute;inset:0}
+    .head{position:relative;z-index:2;margin-top:58px}
+    .hl{margin-top:26px;font-size:94px;font-weight:900;letter-spacing:.03em;line-height:1.08;white-space:nowrap}
+    .hl em{font-style:normal;color:var(--amber)}
+    .ct{position:relative;z-index:2;margin-top:34px;height:716px;background:#0b1310;border:1px solid var(--line);overflow:hidden}
+    .ct .ctimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 42%;
+      filter:grayscale(1) invert(1) brightness(.66) sepia(1) saturate(2.4) hue-rotate(105deg) contrast(1.1)}
+    .ct .grid{position:absolute;inset:0;z-index:2;
+      background:repeating-linear-gradient(0deg, rgba(12,19,16,.30) 0 2px, transparent 2px 6px),
+                 radial-gradient(125% 95% at 50% 40%, transparent 46%, rgba(8,13,11,.88) 100%)}
+    .ct .br{width:34px;height:34px}
+    .ct .tag{position:absolute;left:22px;top:20px;z-index:4;font-family:var(--mono);font-size:19px;letter-spacing:.12em;color:var(--bone);background:rgba(12,19,16,.72);padding:6px 12px}
+    .ct .axis{position:absolute;left:22px;bottom:20px;z-index:4;font-family:var(--mono);font-size:19px;letter-spacing:.12em;color:var(--muted);background:rgba(12,19,16,.72);padding:6px 12px}
+    .mk{position:absolute;z-index:5;width:18px;height:18px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 6px rgba(242,166,58,.20)}
+    .mk .ring{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--amber);opacity:0}
+    .mk .lab{position:absolute;left:32px;top:-16px;white-space:nowrap;background:rgba(12,19,16,.86);border:1px solid var(--line2);padding:8px 14px 9px;font-size:25px;font-weight:700;letter-spacing:.04em;line-height:1.2}
+    .mk .lab small{display:block;font-family:var(--mono);font-size:17px;letter-spacing:.15em;color:var(--amber);margin-bottom:3px}
+    .mk.m1 .lab{left:-18px;top:-88px}
+.mk.m2 .lab{left:32px;top:-16px}
+.mk.m3 .lab{left:32px;top:18px}
+    .mk.m1{left:34%;top:27%}
+    .mk.m2{left:65%;top:30%}
+    .mk.m3{left:70%;top:37%}
+    .sens{position:relative;z-index:2;margin-top:32px;display:flex;flex-direction:column;gap:14px}
+    .item{display:flex;align-items:baseline;gap:22px;border-top:1px solid var(--line);padding-top:13px}
+    .item .n{flex:0 0 42px;font-family:var(--mono);font-size:22px;letter-spacing:.1em;color:var(--amber)}
+    .item .name{flex:0 0 256px;font-size:31px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+    .item .desc{font-size:25px;color:var(--muted);line-height:1.3;white-space:nowrap}
+    .item .desc b{color:var(--bone)}
+  </style>
+
+  <div id="root" data-composition-id="s04" data-width="1080" data-height="1920">
+    <div class="scene" data-layout-allow-safe-zone data-layout-allow-overflow>
+      <div class="ruler-l"></div><div class="ruler-r"></div>
+
+      <div class="top" data-layout-ignore>
+        <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+        <span>霸王龙体检报告 <span class="dot">●</span></span>
+      </div>
+
+      <div class="head">
+        <div class="eyebrow">04 · 感官 SENSES</div>
+        <div class="hl"><em>鼻子</em>，比眼睛更可靠</div>
+      </div>
+
+      <div class="ct">
+        <img class="ctimg" src="assets/skull_cast_cc0.jpg" alt="头骨铸型 · 感官区域示意" />
+        <div class="grid"></div>
+        <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+        <div class="tag" data-layout-ignore>BRAIN-CAST MODEL · 感官区域位置示意</div>
+        <div class="axis" data-layout-ignore>非真实 CT 扫描 · 图片经反色处理</div>
+
+        <div class="mk m1">
+          <div class="ring"></div>
+          <div class="lab" data-layout-ignore><small data-layout-ignore>OLFACTORY BULB</small>嗅球 · 异常大</div>
+        </div>
+        <div class="mk m2">
+          <div class="ring"></div>
+          <div class="lab" data-layout-ignore><small data-layout-ignore>COCHLEA</small>耳蜗管 · 很长</div>
+        </div>
+        <div class="mk m3">
+          <div class="ring"></div>
+          <div class="lab" data-layout-ignore><small data-layout-ignore>BALANCE</small>平衡器官</div>
+        </div>
+      </div>
+
+      <div class="sens">
+        <div class="item"><span class="n" data-layout-ignore>01</span><span class="name">嗅觉 SMELL</span><span class="desc">嗅球异常大 → <b>嗅觉非常灵敏</b></span></div>
+        <div class="item"><span class="n" data-layout-ignore>02</span><span class="name">听觉 HEARING</span><span class="desc">长长的耳蜗管 → <b>擅长捕捉低频声音</b></span></div>
+        <div class="item"><span class="n" data-layout-ignore>03</span><span class="name">平衡 BALANCE</span><span class="desc">平衡器官发达 → <b>迅速转动头和眼睛</b></span></div>
+      </div>
+
+      <div class="cap">
+        <div class="cue">看大脑模型，它的<em>嗅球特别大</em>，嗅觉很灵。</div>
+        <div class="cue">耳蜗管很长，专门收<em>低沉的声音</em>。</div>
+        <div class="cue">平衡器官也发达，头和眼睛转得<em>又快又稳</em>。</div>
+      </div>
+
+      <div class="foot" data-layout-ignore>
+        <span class="pg">FRAME <b>04</b> / 09</span>
+        <span>三处标记依次点亮 → 对应感官变亮</span>
+        <span>1080 × 1920 · 30 FPS</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = gsap.utils.toArray(".cue");
+    const items = gsap.utils.toArray(".item");
+    gsap.set(cues, { autoAlpha: 0 });
+    gsap.set(items, { autoAlpha: 0.26 });
+
+    tl.fromTo(".eyebrow", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.08);
+    tl.fromTo(".hl", { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.18);
+    tl.fromTo(".ct", { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 0.5);
+
+    function mark(sel, at) {
+      tl.fromTo(sel, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)" }, at);
+      tl.fromTo(sel + " .lab", { autoAlpha: 0, x: 14 }, { autoAlpha: 1, x: 0, duration: 0.35, ease: "power2.out" }, at + 0.12);
+      tl.fromTo(sel + " .ring", { scale: 0.5, autoAlpha: 0.95 }, { scale: 2.6, autoAlpha: 0, duration: 1.1, ease: "power1.out" }, at + 0.05);
+      tl.fromTo(sel + " .ring", { scale: 0.5, autoAlpha: 0.8 }, { scale: 2.6, autoAlpha: 0, duration: 1.1, ease: "power1.out" }, at + 1.15);
+    }
+    mark(".mk.m1", 1.9);
+    mark(".mk.m2", 4.8);
+    mark(".mk.m3", 8.6);
+
+    tl.to(items[0], { autoAlpha: 1, duration: 0.4 }, 2.1);
+    tl.to(items[1], { autoAlpha: 1, duration: 0.4 }, 5.0);
+    tl.to(items[2], { autoAlpha: 1, duration: 0.4 }, 8.8);
+
+    tl.fromTo(cues[0], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 0.3);
+    tl.to(cues[0], { autoAlpha: 0, duration: 0.18 }, 4.2);
+    tl.fromTo(cues[1], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 4.45);
+    tl.to(cues[1], { autoAlpha: 0, duration: 0.18 }, 8.3);
+    tl.fromTo(cues[2], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 8.5);
+    tl.to(cues[2], { autoAlpha: 0, duration: 0.2 }, 12.6);
+
+    window.__timelines["s04"] = tl;
+    tl.seek(0);
+  </script>
+</template>

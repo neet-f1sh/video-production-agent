@@ -1,0 +1,113 @@
+<template>
+  <style>
+    @import url("compositions/shared.css");
+    #root{position:absolute;inset:0}
+    .window{position:absolute;left:72px;right:72px;top:150px;height:740px;z-index:2;overflow:hidden;border:1px solid var(--line2);
+      background:radial-gradient(620px 460px at 50% 46%, rgba(242,166,58,.12), rgba(12,19,16,0) 68%),
+                 linear-gradient(180deg, rgba(102,183,166,.07), rgba(12,19,16,0) 62%)}
+    .window .br{width:34px;height:34px}
+    .vline{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);z-index:1}
+    .hline{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line);z-index:1}
+    .wtag{position:absolute;left:22px;top:18px;z-index:4;font-family:var(--mono);font-size:19px;letter-spacing:.16em;color:var(--dim)}
+    .wtag2{position:absolute;right:22px;bottom:18px;z-index:4;font-family:var(--mono);font-size:19px;letter-spacing:.16em;color:var(--dim)}
+
+    .trex{position:absolute;left:28px;right:28px;top:220px;height:300px;z-index:3}
+    .beam{position:absolute;left:0;top:0;bottom:0;width:4px;z-index:4;opacity:0;
+      background:linear-gradient(180deg,rgba(242,166,58,0),var(--amber) 18%,var(--amber) 82%,rgba(242,166,58,0))}
+
+    .lockup{position:absolute;left:0;right:0;top:936px;z-index:4;text-align:center}
+    .lockup .l1{font-size:92px;font-weight:900;letter-spacing:.1em;padding-left:.1em;line-height:1.1;white-space:nowrap}
+    .lockup .rule{width:120px;height:2px;background:var(--amber);margin:24px auto 20px}
+    .lockup .l2{font-family:var(--mono);font-size:24px;letter-spacing:.3em;color:var(--muted)}
+
+    .recap{position:absolute;left:72px;right:72px;top:1196px;z-index:4;display:flex;justify-content:center;gap:70px}
+    .rc{text-align:center}
+    .rc .num{font-family:var(--din);font-weight:700;font-size:64px;line-height:1;color:var(--amber);letter-spacing:-.01em;white-space:nowrap}
+    .rc .num small{font-family:var(--cn);font-weight:700;font-size:30px;letter-spacing:.02em;margin-left:6px;color:var(--bone)}
+    .rc .lab{font-family:var(--mono);font-size:20px;letter-spacing:.16em;color:var(--muted);margin-top:12px}
+    .rc + .rc{border-left:1px solid var(--line);padding-left:70px}
+
+    .credits{position:absolute;left:70px;right:70px;top:1470px;z-index:4;text-align:center;font-family:var(--mono);font-size:17px;line-height:1.8;color:var(--dim);letter-spacing:.03em}
+  </style>
+
+  <div id="root" data-composition-id="s09" data-width="1080" data-height="1920">
+    <div class="scene" data-layout-allow-safe-zone data-layout-allow-overflow>
+      <div class="ruler-l"></div><div class="ruler-r"></div>
+
+      <div class="top" data-layout-ignore>
+        <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+        <span>霸王龙体检报告 <span class="dot">●</span></span>
+      </div>
+
+      <div class="window">
+        <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+        <div class="vline"></div>
+        <div class="hline"></div>
+        <div class="wtag" data-layout-ignore>SPECIMEN · 全身侧面像</div>
+        <div class="wtag2" data-layout-ignore>END OF FILE · 档案封存</div>
+        <div class="trex"></div>
+        <div class="beam"></div>
+      </div>
+
+      <div class="lockup" data-layout-ignore>
+        <div class="l1">霸王龙体检报告</div>
+        <div class="rule"></div>
+        <div class="l2">T-REX · FIELD REPORT</div>
+      </div>
+
+      <div class="recap" data-layout-ignore>
+        <div class="rc"><div class="num">3.5<small>吨</small></div><div class="lab">咬合力</div></div>
+        <div class="rc"><div class="num">22<small>km/h</small></div><div class="lab">最高时速</div></div>
+        <div class="rc"><div class="num">≈36<small>°C</small></div><div class="lab">体温</div></div>
+      </div>
+
+      <div class="credits" data-layout-ignore>
+        <div>剪影：T-Rex CC BY 4.0（Wikimedia Commons）· 其余图形自制</div>
+        <div>头骨照片 CC0（Wikimedia Commons）</div>
+        <div>数据来源：AMNH · Smithsonian · 科普中国 · NHM London · PMC</div>
+      </div>
+
+      <div class="cap">
+        <div class="cue">这，就是<em>霸王龙</em>。</div>
+      </div>
+
+      <div class="foot" data-layout-ignore>
+        <span class="pg">FRAME <b>09</b> / 09</span>
+        <span>剪影封存 → 数据回顾 → 片名落版</span>
+        <span>1080 × 1920 · 30 FPS</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = gsap.utils.toArray(".cue");
+    gsap.set(cues, { autoAlpha: 0 });
+
+    tl.fromTo(".window", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: "power2.out" }, 0.05);
+    tl.fromTo(".vline", { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: "power2.out", transformOrigin: "center top" }, 0.1);
+    tl.fromTo(".hline", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", transformOrigin: "left center" }, 0.15);
+
+    // 剪影再次被扫描线扫出
+    tl.fromTo(".window .trex", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.15, ease: "power2.inOut" }, 0.25);
+    tl.fromTo(".beam", { x: 0, autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, 0.2);
+    tl.to(".beam", { x: 928, duration: 1.15, ease: "power2.inOut" }, 0.25);
+    tl.to(".beam", { autoAlpha: 0, duration: 0.2 }, 1.38);
+    tl.to(".window .trex", { y: -8, duration: 3.3, ease: "sine.inOut" }, 1.5);
+
+    tl.fromTo(".lockup .l1", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.85);
+    tl.fromTo(".lockup .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out", transformOrigin: "center center" }, 1.1);
+    tl.fromTo(".lockup .l2", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 1.2);
+
+    tl.fromTo(".rc:nth-child(1)", { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.7);
+    tl.fromTo(".rc:nth-child(2)", { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.85);
+    tl.fromTo(".rc:nth-child(3)", { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.0);
+    tl.fromTo(".credits", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 2.3);
+
+    tl.fromTo(cues[0], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 0.8);
+    tl.to(cues[0], { autoAlpha: 0, duration: 0.2 }, 4.3);
+
+    window.__timelines["s09"] = tl;
+    tl.seek(0);
+  </script>
+</template>

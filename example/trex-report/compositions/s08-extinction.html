@@ -1,0 +1,119 @@
+<template>
+  <style>
+    @import url("compositions/shared.css");
+    #root{position:absolute;inset:0}
+    .head{position:relative;z-index:2;margin-top:52px}
+    .time{display:flex;align-items:flex-end;gap:20px;margin-top:14px;line-height:.8}
+    .time .n{font-family:var(--din);font-weight:700;font-size:300px;letter-spacing:-.04em;color:var(--amber)}
+    .time .ma{font-family:var(--din);font-weight:700;font-size:112px;color:var(--amber);padding-bottom:20px}
+    .sub{font-size:33px;color:var(--muted);margin-top:16px;letter-spacing:.03em}
+    .sub b{color:var(--bone);font-weight:700}
+
+    .space{position:relative;z-index:2;margin-top:30px;height:900px;background:#070c0a;border:1px solid var(--line);overflow:hidden;
+      background-image:
+        radial-gradient(1.6px 1.6px at 30px 40px, rgba(236,228,210,.8) 50%, transparent 51%),
+        radial-gradient(1.3px 1.3px at 95px 20px, rgba(236,228,210,.55) 50%, transparent 51%),
+        radial-gradient(1.8px 1.8px at 60px 75px, rgba(236,228,210,.7) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 130px 95px, rgba(236,228,210,.5) 50%, transparent 51%);
+      background-size:170px 130px, 210px 150px, 190px 170px, 160px 120px;
+      background-position:0 0, 40px 30px, 80px 10px, 20px 60px}
+    .space .br{width:28px;height:28px}
+    .space .tag{position:absolute;left:22px;top:18px;z-index:4;font-family:var(--mono);font-size:19px;letter-spacing:.15em;color:var(--muted)}
+    .ground{position:absolute;left:0;right:0;bottom:96px;border-top:2px dashed var(--line2);z-index:1}
+    .glabel{position:absolute;left:22px;bottom:52px;z-index:2;font-family:var(--mono);font-size:19px;letter-spacing:.15em;color:var(--dim)}
+    .mini{position:absolute;right:104px;bottom:100px;width:380px;height:129px;z-index:2}
+    .mini .trex{width:100%;height:100%;background:var(--bone);opacity:.85}
+    .streak{position:absolute;left:0;top:0;width:560px;height:6px;border-radius:4px;z-index:5;opacity:0;
+      background:linear-gradient(90deg, #ffffff 0%, #ffd27a 6%, var(--amber) 24%, rgba(242,166,58,.35) 66%, rgba(242,166,58,0) 100%)}
+    .flash{position:absolute;left:490px;top:660px;width:140px;height:140px;border-radius:50%;border:4px solid var(--amber);z-index:7;opacity:0}
+    .core{position:absolute;left:514px;top:684px;width:92px;height:92px;border-radius:50%;z-index:7;opacity:0;
+      background:radial-gradient(circle, #fff 0%, #ffd27a 32%, rgba(242,166,58,.6) 55%, rgba(242,166,58,0) 72%)}
+    .dim{position:absolute;inset:0;z-index:6;background:#050907;opacity:0}
+    .concl{position:absolute;left:0;right:0;bottom:120px;z-index:8;text-align:center;font-size:58px;font-weight:900;letter-spacing:.1em}
+    .concl em{font-style:normal;color:var(--amber)}
+    .after{position:relative;z-index:2;margin-top:26px;font-size:31px;color:var(--muted);letter-spacing:.03em}
+    .after b{color:var(--bone);font-weight:900}
+  </style>
+
+  <div id="root" data-composition-id="s08" data-width="1080" data-height="1920">
+    <div class="scene" data-layout-allow-safe-zone data-layout-allow-overflow>
+      <div class="ruler-l"></div><div class="ruler-r"></div>
+
+      <div class="top" data-layout-ignore>
+        <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+        <span>霸王龙体检报告 <span class="dot">●</span></span>
+      </div>
+
+      <div class="head">
+        <div class="eyebrow">08 · 灭绝 EXTINCTION</div>
+        <div class="time"><span class="n" data-layout-ignore>66</span><span class="ma">Ma</span></div>
+        <div class="sub"><b>白垩纪末</b> · 距今约 6600 万年</div>
+      </div>
+
+      <div class="space">
+        <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+        <div class="tag" data-layout-ignore>IMPACT EVENT · 希克苏鲁伯 · 小行星撞击示意</div>
+        <div class="mini"><div class="trex"></div></div>
+        <div class="ground"></div>
+        <div class="glabel" data-layout-ignore>地面 · 恐龙最后的时代</div>
+        <div class="streak"></div>
+        <div class="dim"></div>
+        <div class="flash"></div>
+        <div class="core"></div>
+        <div class="concl">恐龙时代<em>终结</em></div>
+      </div>
+
+      <div class="after"><b>霸王龙</b>，是最后一批恐龙之一。</div>
+
+      <div class="cap">
+        <div class="cue"><em>六千六百万年前</em>，</div>
+        <div class="cue">一颗小行星，终结了<em>恐龙的时代</em>。</div>
+      </div>
+
+      <div class="foot" data-layout-ignore>
+        <span class="pg">FRAME <b>08</b> / 09</span>
+        <span>光点俯冲 → 闪光变暗 → 结论</span>
+        <span>1080 × 1920 · 30 FPS</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = gsap.utils.toArray(".cue");
+    gsap.set(cues, { autoAlpha: 0 });
+    gsap.set(".streak", { rotation: -64 });
+
+    tl.fromTo(".eyebrow", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.08);
+    tl.fromTo(".time .n", { autoAlpha: 0, y: 60, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: "power4.out" }, 0.12);
+    tl.fromTo(".time .ma", { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.32);
+    tl.fromTo(".sub", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.45);
+
+    tl.fromTo(".space", { autoAlpha: 0, scale: 0.99 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 0.4);
+    tl.fromTo(".mini", { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "power2.out" }, 0.65);
+    tl.fromTo(".glabel", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 0.9);
+
+    // 小行星光点：从右上俯冲到左下
+    tl.fromTo(".streak", { x: 773, y: -285, autoAlpha: 0 }, { autoAlpha: 1, duration: 0.14 }, 1.32);
+    tl.to(".streak", { x: 403, y: 475, duration: 1.28, ease: "power2.in" }, 1.4);
+    tl.to(".streak", { autoAlpha: 0, duration: 0.06 }, 2.68);
+
+    // 撞击闪光 + 画面变暗
+    tl.fromTo(".core", { scale: 0.2, autoAlpha: 0 }, { scale: 3.4, autoAlpha: 1, duration: 0.16, ease: "power2.out" }, 2.66);
+    tl.to(".core", { scale: 6, autoAlpha: 0, duration: 0.5, ease: "power1.out" }, 2.84);
+    tl.fromTo(".flash", { scale: 0.2, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.18, ease: "power2.out" }, 2.68);
+    tl.to(".flash", { scale: 5.2, autoAlpha: 0, duration: 0.7, ease: "power1.out" }, 2.88);
+    tl.to(".dim", { opacity: 0.84, duration: 0.45, ease: "power1.out" }, 2.70);
+
+    tl.fromTo(".concl", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.2);
+    tl.fromTo(".after", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out" }, 3.4);
+
+    tl.fromTo(cues[0], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 0.35);
+    tl.to(cues[0], { autoAlpha: 0, duration: 0.18 }, 2.45);
+    tl.fromTo(cues[1], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 2.7);
+    tl.to(cues[1], { autoAlpha: 0, duration: 0.18 }, 5.7);
+
+    window.__timelines["s08"] = tl;
+    tl.seek(0);
+  </script>
+</template>

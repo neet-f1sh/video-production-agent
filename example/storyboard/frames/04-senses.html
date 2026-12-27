@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Frame 04 — 感官</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .head{position:relative;z-index:2;margin-top:62px}
+  .hl{margin-top:32px;font-size:94px;font-weight:900;letter-spacing:.04em;line-height:1.08}
+  .hl em{font-style:normal;color:var(--amber)}
+  .sub{font-size:36px;color:var(--muted);margin-top:20px}
+
+  /* CT 透视窗 */
+  .ct{position:relative;z-index:2;margin-top:36px;height:716px;border:1px solid var(--line);overflow:hidden;
+    background:radial-gradient(700px 520px at 46% 42%, #143029 0%, #0c1a17 55%, #081210 100%)}
+  .ct img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 42%;
+    filter:grayscale(1) invert(1) contrast(1.35) brightness(.96);opacity:.42;mix-blend-mode:screen}
+  .ct::before{content:"";position:absolute;inset:0;z-index:1;
+    background:repeating-linear-gradient(180deg, rgba(102,183,166,.09) 0 2px, transparent 2px 7px)}
+  .ct::after{content:"";position:absolute;inset:0;z-index:1;
+    background:radial-gradient(560px 420px at 48% 40%, transparent 40%, rgba(8,18,16,.88) 100%)}
+  .ct .br{width:34px;height:34px;border-color:var(--teal)}
+  .tag{position:absolute;z-index:4;font-family:var(--mono);font-size:20px;letter-spacing:.16em;padding:8px 14px;background:rgba(8,18,16,.8);border:1px solid var(--line);color:var(--muted)}
+  .tag.tl{left:22px;top:22px}
+  .tag.tr{right:22px;top:22px}
+  .tag.tl b{color:var(--teal);font-weight:600}
+
+  /* 标记点 */
+  .mk{position:absolute;z-index:4;width:58px;height:58px;border-radius:50%;border:3px solid var(--amber);
+    background:rgba(8,18,16,.7);color:var(--amber);display:flex;align-items:center;justify-content:center;
+    font-family:var(--din);font-weight:700;font-size:30px}
+  .mk::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:2px solid rgba(242,166,58,.35)}
+  .mk.m1{left:34%;top:27%}
+  .mk.m2{left:65%;top:30%}
+  .mk.m3{left:70%;top:37%}
+  .mk-lab{position:absolute;z-index:4;font-family:var(--mono);font-size:20px;letter-spacing:.14em;color:var(--amber);white-space:nowrap}
+  .mk-lab.l1{left:34%;top:calc(27% - 52px)}
+  .mk-lab.l2{left:65%;top:calc(30% - 52px)}
+  .mk-lab.l3{left:70%;top:calc(37% + 76px)}
+
+  /* 感官列表 */
+  .senses{position:relative;z-index:2;margin-top:28px}
+  .s{display:flex;align-items:center;gap:26px;padding:17px 0;border-top:1px solid var(--line)}
+  .s .no{font-family:var(--din);font-weight:700;font-size:40px;color:var(--amber);width:62px;flex:none}
+  .s .nm{width:330px;flex:none}
+  .s .nm b{display:block;font-size:40px;font-weight:800;letter-spacing:.04em}
+  .s .nm small{display:block;font-family:var(--mono);font-size:19px;letter-spacing:.16em;color:var(--dim);margin-top:4px}
+  .s .ds{font-size:32px;color:var(--bone);letter-spacing:.02em;line-height:1.35}
+  .s .ds em{font-style:normal;color:var(--amber);font-weight:700}
+
+  .cap{position:absolute;left:110px;right:110px;bottom:128px;z-index:4;text-align:center;
+    font-size:38px;font-weight:700;letter-spacing:.05em;color:var(--bone);
+    background:rgba(12,19,16,.72);border:1px solid var(--line);padding:20px 28px}
+  .cap em{font-style:normal;color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="ruler-l"></div><div class="ruler-r"></div>
+
+  <div class="top">
+    <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+    <span>霸王龙体检报告 <span class="dot">●</span></span>
+  </div>
+
+  <div class="head">
+    <div class="eyebrow">04 · 感官 SENSES</div>
+    <div class="hl">鼻子，比<em>眼睛</em>更可靠</div>
+    <div class="sub">大脑模型与内耳结构，透露它如何感知世界</div>
+  </div>
+
+  <div class="ct">
+    <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+    <img src="../assets/skull_cast_cc0.jpg" alt="霸王龙头骨 CT 透视示意">
+    <div class="tag tl"><b>CT SCAN</b> · 透视示意</div>
+    <div class="tag tr">并非真实扫描数据</div>
+
+    <div class="mk-lab l1">嗅球 · OLFACTORY BULB</div>
+    <div class="mk m1">1</div>
+    <div class="mk-lab l2">耳蜗管 · COCHLEA</div>
+    <div class="mk m2">2</div>
+    <div class="mk-lab l3">平衡器官 · INNER EAR</div>
+    <div class="mk m3">3</div>
+  </div>
+
+  <div class="senses">
+    <div class="s">
+      <span class="no">01</span>
+      <span class="nm"><b>嗅球</b><small>OLFACTORY BULB</small></span>
+      <span class="ds"><em>异常大</em> → 嗅觉非常灵敏</span>
+    </div>
+    <div class="s">
+      <span class="no">02</span>
+      <span class="nm"><b>耳蜗管</b><small>COCHLEA</small></span>
+      <span class="ds"><em>长</em> → 擅长捕捉低频声音</span>
+    </div>
+    <div class="s">
+      <span class="no">03</span>
+      <span class="nm"><b>平衡器官</b><small>INNER EAR</small></span>
+      <span class="ds"><em>眼与头</em> 快速协调运动</span>
+    </div>
+  </div>
+
+  <div class="cap">它的<em>嗅球异常大</em>，嗅觉非常灵敏。</div>
+
+  <div class="foot">
+    <span class="pg">FRAME <b>04</b> / 09</span>
+    <span>头骨变透明 → 三处结构依次点亮</span>
+    <span>1080 × 1920 · 30 FPS</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Frame 09 — 收尾</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* 窗格背景 */
+  .window{position:absolute;left:72px;right:72px;top:150px;height:900px;z-index:1;border:1px solid var(--line);opacity:.9}
+  .window::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+  .window::after{content:"";position:absolute;left:0;right:0;top:48%;height:1px;background:var(--line)}
+  .sill{position:absolute;left:72px;right:72px;top:1050px;height:2px;background:var(--line2);z-index:1}
+
+  .bird{position:absolute;left:50%;top:220px;width:540px;height:362px;transform:translateX(-50%);z-index:2;
+    background:var(--bone);
+    -webkit-mask:url("../assets/bird_silhouette_cc0.svg") center/contain no-repeat;
+            mask:url("../assets/bird_silhouette_cc0.svg") center/contain no-repeat}
+
+  .wrap{position:relative;z-index:2;margin-top:0}
+  .bigline{position:absolute;left:0;right:0;top:1128px;text-align:center;font-size:100px;font-weight:900;letter-spacing:.06em;line-height:1.2}
+  .bigline em{font-style:normal;color:var(--amber)}
+  .sub{position:absolute;left:90px;right:90px;top:1310px;text-align:center;font-size:38px;color:var(--muted);letter-spacing:.05em;line-height:1.6}
+
+  .lockup{position:absolute;left:0;right:0;top:1470px;text-align:center;z-index:2}
+  .lockup .rule{width:72px;height:3px;background:var(--amber);margin:0 auto 28px}
+  .lockup .t{font-size:70px;font-weight:900;letter-spacing:.14em}
+  .lockup .e{font-family:var(--mono);font-size:24px;letter-spacing:.34em;color:var(--amber);margin-top:16px}
+
+  .credits{position:absolute;left:72px;right:72px;top:1666px;z-index:2;text-align:center;
+    font-family:var(--mono);font-size:18px;letter-spacing:.08em;color:var(--dim);line-height:1.8}
+  .credits b{color:var(--muted);font-weight:400}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="ruler-l"></div><div class="ruler-r"></div>
+
+  <div class="top">
+    <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+    <span>霸王龙体检报告 <span class="dot">●</span></span>
+  </div>
+
+  <div class="window"></div>
+  <div class="sill"></div>
+
+  <div class="bird"></div>
+
+  <div class="bigline">鸟，是<em>活着的恐龙</em></div>
+  <div class="sub">而今天，窗外的每一只鸟，都是恐龙留下的远亲。</div>
+
+  <div class="lockup">
+    <div class="rule"></div>
+    <div class="t">霸王龙体检报告</div>
+    <div class="e">T-REX · FIELD REPORT</div>
+  </div>
+
+  <div class="credits">
+    <div>剪影：T-Rex CC BY 4.0（Wikimedia Commons）· 鸟 CC0（Openclipart）</div>
+    <div>头骨照片 CC0（Wikimedia Commons）· 其余图形自制</div>
+    <div>数据来源：AMNH · Smithsonian · 科普中国 · NHM London · PMC</div>
+  </div>
+
+  <div class="foot">
+    <span class="pg">FRAME <b>09</b> / 09</span>
+    <span>小鸟停驻 → 片名与来源落定</span>
+    <span>1080 × 1920 · 30 FPS</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+:root{
+  --bg:#0c1310;
+  --panel:#111a16;
+  --bone:#ece4d2;
+  --muted:#8b988d;
+  --dim:#5f6d63;
+  --amber:#f2a63a;
+  --ember:#e2542c;
+  --teal:#66b7a6;
+  --line:rgba(236,228,210,.14);
+  --line2:rgba(236,228,210,.30);
+  --cn:"Microsoft YaHei","Noto Sans SC","PingFang SC",sans-serif;
+  --din:"Bahnschrift","DIN Alternate","Arial Narrow",sans-serif;
+  --mono:"Consolas","Cascadia Mono","Courier New",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px}
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(900px 700px at 82% -6%, rgba(242,166,58,.10), transparent 62%),
+    radial-gradient(1000px 900px at -10% 108%, rgba(102,183,166,.08), transparent 60%);
+  color:var(--bone);font-family:var(--cn);overflow:hidden;position:relative;
+}
+.frame{position:relative;width:1080px;height:1920px;padding:60px 72px;overflow:hidden}
+/* 纸质/页岩颗粒 */
+.frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.15'/></svg>");
+}
+/* 左右刻度尺 */
+.ruler-l,.ruler-r{
+  position:absolute;top:190px;bottom:190px;width:14px;
+  background:repeating-linear-gradient(to bottom, var(--line2) 0 2px, transparent 2px 26px);
+}
+.ruler-l{left:30px}
+.ruler-r{right:30px}
+
+/* 顶栏 */
+.top{
+  position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:22px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:22px;letter-spacing:.16em;color:var(--muted);
+}
+.top b{color:var(--bone);font-weight:600}
+.top .dot{color:var(--amber);margin:0 6px}
+
+/* 底部 */
+.foot{
+  position:absolute;left:72px;right:72px;bottom:54px;z-index:2;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:20px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:22px;letter-spacing:.16em;color:var(--muted);
+}
+.foot .pg b{color:var(--bone)}
+
+/* 通用文字 */
+.eyebrow{
+  display:flex;align-items:center;gap:18px;
+  font-family:var(--mono);font-size:26px;letter-spacing:.22em;color:var(--amber);
+}
+.eyebrow::before{content:"";width:44px;height:2px;background:var(--amber)}
+.din{font-family:var(--din);font-weight:700;letter-spacing:-.02em}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.amber{color:var(--amber)}
+
+/* 霸王龙剪影（CC0 素材作为蒙版，可任意着色） */
+.trex{
+  -webkit-mask:url("assets/trex_silhouette_ccby4.svg") center/contain no-repeat;
+          mask:url("assets/trex_silhouette_ccby4.svg") center/contain no-repeat;
+  background:var(--bone);
+}
+.trex.amber{background:var(--amber)}
+.trex.teal{background:var(--teal)}
+
+/* 取景角标 */
+.br{position:absolute;width:34px;height:34px;border:3px solid var(--amber);z-index:3}
+.br.tl{left:0;top:0;border-right:0;border-bottom:0}
+.br.tr{right:0;top:0;border-left:0;border-bottom:0}
+.br.bl{left:0;bottom:0;border-right:0;border-top:0}
+.br.brr{right:0;bottom:0;border-left:0;border-top:0}
+
+/* 面板 */
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);overflow:hidden}

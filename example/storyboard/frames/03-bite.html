@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Frame 03 — 咬合与牙</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .head{position:relative;z-index:2;margin-top:62px}
+  .hl{display:flex;align-items:baseline;gap:20px;margin-top:32px;font-size:112px;font-weight:900;letter-spacing:.05em;line-height:1.06}
+  .hl .n{font-family:var(--din);font-weight:700;font-size:150px;color:var(--amber);letter-spacing:-.02em;line-height:.86}
+  .sub{font-size:36px;color:var(--muted);margin-top:22px;letter-spacing:.02em}
+  .sub b{color:var(--bone);font-family:var(--din);font-size:42px}
+
+  /* 头骨标本影像窗 */
+  .shot{position:relative;z-index:2;margin-top:40px;height:800px;border:1px solid var(--line);overflow:hidden;background:#0a0f0d}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:52% 42%;
+    filter:grayscale(1) contrast(1.14) brightness(.78) sepia(.5) saturate(1.35) hue-rotate(-10deg)}
+  .shot::before{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg, rgba(12,19,16,.42) 0%, rgba(12,19,16,0) 26%, rgba(12,19,16,0) 58%, rgba(12,19,16,.86) 100%)}
+  .shot::after{content:"";position:absolute;inset:0;z-index:1;
+    background:repeating-linear-gradient(180deg, rgba(12,19,16,.20) 0 2px, transparent 2px 6px);opacity:.55}
+  .shot .br{width:34px;height:34px}
+  .tag{position:absolute;z-index:4;font-family:var(--mono);font-size:20px;letter-spacing:.16em;padding:8px 14px;background:rgba(12,19,16,.78);border:1px solid var(--line);color:var(--muted)}
+  .tag.tl{left:22px;top:22px}
+  .tag.tr{right:22px;top:22px}
+  .tag.tl b{color:var(--amber);font-weight:600}
+
+  /* 标注 */
+  .callout{position:absolute;z-index:4;display:flex;align-items:center;gap:14px}
+  .callout .ring{width:22px;height:22px;border-radius:50%;border:3px solid var(--amber);background:rgba(12,19,16,.55);flex:none}
+  .callout .txt{font-size:30px;font-weight:700;letter-spacing:.03em;background:rgba(12,19,16,.78);border:1px solid var(--line2);padding:10px 16px;white-space:nowrap}
+  .callout .txt small{display:block;font-family:var(--mono);font-size:19px;font-weight:400;letter-spacing:.14em;color:var(--muted);margin-top:2px}
+  .co-teeth{left:44%;top:37%}
+  .co-force{left:30px;bottom:30px}
+  .co-force .txt{border-color:var(--amber);color:var(--amber)}
+  .co-force .txt b{font-family:var(--din);font-size:38px;letter-spacing:.01em}
+  .co-force .txt small{color:rgba(242,166,58,.75)}
+
+  /* 两行结论 */
+  .rows{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .95fr;column-gap:30px;margin-top:36px}
+  .row{border-top:2px solid var(--line2);padding-top:20px}
+  .row .k{font-family:var(--mono);font-size:20px;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+  .row .v{font-size:36px;font-weight:800;margin-top:12px;letter-spacing:.02em;line-height:1.25;white-space:nowrap}
+  .row .v.din{font-family:var(--din);font-size:42px}
+  .row.hl{border-top-color:var(--amber)}
+  .row.hl .v{color:var(--amber)}
+  .row .v small{font-size:26px;color:var(--muted);font-weight:400;letter-spacing:.04em}
+
+  .cap{position:absolute;left:110px;right:110px;bottom:128px;z-index:4;text-align:center;
+    font-size:38px;font-weight:700;letter-spacing:.05em;color:var(--bone);
+    background:rgba(12,19,16,.72);border:1px solid var(--line);padding:20px 28px}
+  .cap em{font-style:normal;color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="ruler-l"></div><div class="ruler-r"></div>
+
+  <div class="top">
+    <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+    <span>霸王龙体检报告 <span class="dot">●</span></span>
+  </div>
+
+  <div class="head">
+    <div class="eyebrow">03 · 咬合 BITE</div>
+    <div class="hl"><span class="n">60</span><span>颗锯齿牙</span></div>
+    <div class="sub">咬合力最高 <b>≈ 3.5 吨力</b> · 足以咬碎猎物骨头</div>
+  </div>
+
+  <div class="shot">
+    <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+    <img src="../assets/skull_cast_cc0.jpg" alt="霸王龙头骨标本">
+    <div class="tag tl"><b>SPECIMEN IMAGE</b> · CAST</div>
+    <div class="tag tr">CC0 · WIKIMEDIA COMMONS</div>
+
+    <div class="callout co-teeth">
+      <span class="ring"></span>
+      <span class="txt">牙齿约 60 颗 · 锯齿状<small>SAW-EDGED TEETH</small></span>
+    </div>
+    <div class="callout co-force">
+      <span class="ring"></span>
+      <span class="txt">下颌闭合 · 咬合力 <b>34,522 N</b><small>EST. MAX BITE FORCE · 成年个体</small></span>
+    </div>
+  </div>
+
+  <div class="rows">
+    <div class="row hl">
+      <div class="k">咬合力估计 · 成年个体</div>
+      <div class="v din">18,014 – 34,522 N</div>
+    </div>
+    <div class="row">
+      <div class="k">头骨减震结构</div>
+      <div class="v">鼻骨愈合 + 关节缓冲</div>
+    </div>
+  </div>
+
+  <div class="cap">咬合力最高近<em> 3.5 万牛顿</em>，足以咬碎骨头。</div>
+
+  <div class="foot">
+    <span class="pg">FRAME <b>03</b> / 09</span>
+    <span>头骨影像 → 标注依次亮起</span>
+    <span>1080 × 1920 · 30 FPS</span>
+  </div>
+</div>
+</body>
+</html>

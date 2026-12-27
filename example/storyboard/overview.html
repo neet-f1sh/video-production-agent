@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>霸王龙体检报告 · 分镜概念图总览</title>
+<style>
+  :root{
+    --bg:#0c1310;--bone:#ece4d2;--muted:#8b988d;--dim:#5f6d63;--amber:#f2a63a;
+    --line:rgba(236,228,210,.16);
+    --cn:"Microsoft YaHei",sans-serif;--din:"Bahnschrift",sans-serif;--mono:"Consolas",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1368px;background:var(--bg);color:var(--bone);font-family:var(--cn);padding:56px 56px 44px}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:24px}
+  .head h1{font-size:46px;font-weight:900;letter-spacing:.08em}
+  .head h1 em{font-style:normal;color:var(--amber)}
+  .head .meta{font-family:var(--mono);font-size:20px;letter-spacing:.14em;color:var(--muted);text-align:right;line-height:1.7}
+  .grid{display:grid;grid-template-columns:repeat(3,400px);gap:34px 28px;margin-top:36px}
+  .card img{display:block;width:400px;height:711px;object-fit:cover;border:1px solid var(--line)}
+  .card figcaption{display:flex;align-items:baseline;gap:12px;margin-top:12px;font-family:var(--mono);font-size:20px;letter-spacing:.1em;color:var(--muted)}
+  .card figcaption b{font-family:var(--din);font-size:30px;color:var(--amber);letter-spacing:0}
+  .card figcaption span{color:var(--bone);font-family:var(--cn);font-weight:700;font-size:22px;letter-spacing:.08em}
+  .foot{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:19px;letter-spacing:.08em;color:var(--dim)}
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>霸王龙体检报告 · <em>分镜概念图</em></h1>
+    <div class="meta">VERTICAL 1080 × 1920 · 30 FPS · 总长约 75 s<br>6 关键帧 / 共 9 镜 · 方案确认用</div>
+  </div>
+
+  <div class="grid">
+    <figure class="card"><img src="frames-png/01-hook.png" alt=""><figcaption><b>01</b><span>钩子</span>0–4s · 咬合力冲顶</figcaption></figure>
+    <figure class="card"><img src="frames-png/02-identity.png" alt=""><figcaption><b>02</b><span>身份档案</span>4–13s · 扫描与标签</figcaption></figure>
+    <figure class="card"><img src="frames-png/03-bite.png" alt=""><figcaption><b>03</b><span>咬合与牙</span>13–25s · 头骨影像</figcaption></figure>
+    <figure class="card"><img src="frames-png/04-senses.png" alt=""><figcaption><b>04</b><span>感官</span>25–37s · CT 透视</figcaption></figure>
+    <figure class="card"><img src="frames-png/06-arms.png" alt=""><figcaption><b>06</b><span>小短手</span>44–53s · 标尺与重量</figcaption></figure>
+    <figure class="card"><img src="frames-png/09-ending.png" alt=""><figcaption><b>09</b><span>收尾</span>69–75s · 鸟是活着的恐龙</figcaption></figure>
+  </div>
+
+  <div class="foot">
+    <span>素材：Wikimedia Commons（头骨 CC0、T-Rex 剪影 CC BY 4.0）· Openclipart（鸟剪影 CC0）+ 自制图形</span>
+    <span>生成方式：HTML/CSS 静帧（后续由 HyperFrames 渲染为动态视频）</span>
+  </div>
+</body>
+</html>

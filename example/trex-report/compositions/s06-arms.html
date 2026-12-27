@@ -1,0 +1,126 @@
+<template>
+  <style>
+    @import url("compositions/shared.css");
+    #root{position:absolute;inset:0}
+    .head{position:relative;z-index:2;margin-top:58px}
+    .hl{margin-top:26px;font-size:94px;font-weight:900;letter-spacing:.04em;line-height:1.08;white-space:nowrap}
+    .hl em{font-style:normal;color:var(--amber)}
+    .stat{position:relative;z-index:2;margin-top:32px;display:flex;align-items:flex-end;gap:26px}
+    .stat .big{font-family:var(--din);font-weight:700;font-size:176px;line-height:.85;letter-spacing:-.02em;color:var(--amber);white-space:nowrap}
+    .stat .stxt{padding-bottom:16px}
+    .stat .stxt .t1{font-size:30px;font-weight:900;letter-spacing:.03em;line-height:1.25;white-space:nowrap}
+    .stat .stxt .t2{font-family:var(--mono);font-size:20px;letter-spacing:.14em;color:var(--muted);margin-top:8px}
+
+    .stage{position:relative;z-index:2;margin-top:28px;height:600px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+    .stage .br{width:30px;height:30px}
+    .stage .lab{position:absolute;left:22px;top:20px;font-family:var(--mono);font-size:20px;letter-spacing:.16em;color:var(--muted)}
+    .st-trex{position:absolute;left:12px;top:80px;width:904px;height:321px}
+    .st-trex .trex{width:100%;height:100%;opacity:.95}
+    .ring{position:absolute;left:671px;top:217px;width:92px;height:92px;border-radius:50%;border:3px solid var(--amber)}
+    .ring .in{position:absolute;inset:26px;border-radius:50%;background:var(--amber);opacity:.9}
+    .leader{position:absolute;left:715px;top:309px;width:3px;height:172px;background:var(--amber)}
+    .arm-tag{position:absolute;left:630px;top:484px;width:170px;text-align:center;white-space:nowrap}
+    .arm-tag .n{font-family:var(--din);font-weight:700;font-size:52px;line-height:1;color:var(--bone);letter-spacing:.01em}
+    .arm-tag .s{font-family:var(--mono);font-size:19px;letter-spacing:.16em;color:var(--muted);margin-top:6px}
+
+    .chips{position:relative;z-index:2;margin-top:30px;display:flex;flex-wrap:wrap;gap:16px}
+    .chip{border:1px solid var(--line2);padding:12px 22px;font-size:30px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+    .chip i{font-style:normal;color:var(--amber);margin-left:4px;font-family:var(--din)}
+    .nofix{position:relative;z-index:2;margin-top:24px;font-size:28px;color:var(--muted);letter-spacing:.02em}
+    .nofix b{color:var(--amber);font-weight:900}
+  </style>
+
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+    <div class="scene" data-layout-allow-safe-zone data-layout-allow-overflow>
+      <div class="ruler-l"></div><div class="ruler-r"></div>
+
+      <div class="top" data-layout-ignore>
+        <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+        <span>霸王龙体检报告 <span class="dot">●</span></span>
+      </div>
+
+      <div class="head">
+        <div class="eyebrow">06 · 前肢 ARMS</div>
+        <div class="hl">小短手，<em>力气不小</em></div>
+      </div>
+
+      <div class="stat">
+        <div class="big" id="kg">≈200 kg</div>
+        <div class="stxt">
+          <div class="t1">肱二头肌可提起的重量</div>
+          <div class="t2" data-layout-ignore>BICEPS STRENGTH · ESTIMATE</div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+        <div class="lab" data-layout-ignore>FORELIMB · 前肢位置与长度示意</div>
+        <div class="st-trex"><div class="trex"></div></div>
+        <div class="ring"><div class="in"></div></div>
+        <div class="leader"></div>
+        <div class="arm-tag"><div class="n">≈ 1 m</div><div class="s" data-layout-ignore>前肢长度 · 约 1 米</div></div>
+      </div>
+
+      <div class="chips" data-layout-ignore>
+        <div class="chip">抓握猎物<i>?</i></div>
+        <div class="chip">撑起身子<i>?</i></div>
+        <div class="chip">求偶展示<i>?</i></div>
+      </div>
+      <div class="nofix">真正用途 —— <b>至今没有定论</b>。</div>
+
+      <div class="cap">
+        <div class="cue">最有名的，是它那对<em>小短手</em>。</div>
+        <div class="cue">它的前肢肌肉发达，肱二头肌能提起<em>两百公斤</em>。</div>
+        <div class="cue">至于到底拿来干什么，<em>到现在也没个定论</em>。</div>
+      </div>
+
+      <div class="foot" data-layout-ignore>
+        <span class="pg">FRAME <b>06</b> / 09</span>
+        <span>数字滚动 → 圈出前肢 → 用途猜想</span>
+        <span>1080 × 1920 · 30 FPS</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = gsap.utils.toArray(".cue");
+    const chips = gsap.utils.toArray(".chip");
+    gsap.set(cues, { autoAlpha: 0 });
+
+    tl.fromTo(".eyebrow", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.08);
+    tl.fromTo(".hl", { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.18);
+    tl.fromTo(".stage", { autoAlpha: 0, scale: 0.99 }, { autoAlpha: 1, scale: 1, duration: 0.55, ease: "power2.out" }, 0.45);
+    tl.fromTo(".st-trex", { autoAlpha: 0, x: -70 }, { autoAlpha: 1, x: 0, duration: 0.9, ease: "power3.out" }, 0.55);
+
+    // ≈200 kg 滚动计数
+    const kgEl = document.getElementById("kg");
+    const c = { v: 0 };
+    tl.fromTo(".stat .big", { autoAlpha: 0, y: 48 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.75);
+    tl.to(c, {
+      v: 200, duration: 1.0, ease: "power2.out",
+      onUpdate: () => { kgEl.textContent = "≈" + Math.round(c.v) + " kg"; }
+    }, 2.85);
+    tl.fromTo(".stat .stxt", { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power2.out" }, 2.95);
+
+    tl.fromTo(".ring", { autoAlpha: 0, scale: 1.7 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 3.2);
+    tl.fromTo(".ring .in", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.6)" }, 3.28);
+    tl.fromTo(".leader", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power2.out", transformOrigin: "top center" }, 3.6);
+    tl.fromTo(".arm-tag", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: "power2.out" }, 3.8);
+
+    chips.forEach((chip, i) => {
+      tl.fromTo(chip, { autoAlpha: 0, y: 18, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.8)" }, 6.9 + i * 0.16);
+    });
+    tl.fromTo(".nofix", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 8.2);
+
+    tl.fromTo(cues[0], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 0.35);
+    tl.to(cues[0], { autoAlpha: 0, duration: 0.15 }, 2.6);
+    tl.fromTo(cues[1], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 2.8);
+    tl.to(cues[1], { autoAlpha: 0, duration: 0.15 }, 6.62);
+    tl.fromTo(cues[2], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 6.85);
+    tl.to(cues[2], { autoAlpha: 0, duration: 0.15 }, 10.7);
+
+    window.__timelines["s06"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Frame 01 — 钩子</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .hero{position:relative;z-index:2;margin-top:92px}
+  .bignum{display:flex;align-items:flex-end;gap:20px;margin-top:30px;line-height:.8}
+  .bignum .n{font-family:var(--din);font-weight:700;font-size:356px;letter-spacing:-.04em;color:var(--bone)}
+  .bignum .u{font-family:var(--cn);font-weight:900;font-size:132px;color:var(--amber);padding-bottom:28px;letter-spacing:.02em}
+  .hookline{font-size:88px;font-weight:900;letter-spacing:.06em;margin-top:22px}
+  .hookline em{font-style:normal;color:var(--amber)}
+  .sub{font-size:32px;color:var(--muted);margin-top:18px;letter-spacing:.02em}
+  .sub b{font-family:var(--din);color:var(--bone);font-size:38px;font-weight:700;letter-spacing:.01em}
+
+  /* 咬合力刻度条：0 – 36,000 N */
+  .gauge{position:relative;z-index:2;margin-top:52px;height:auto}
+  .g-title{display:flex;justify-content:space-between;font-family:var(--mono);font-size:22px;letter-spacing:.18em;color:var(--muted)}
+  .g-track{position:relative;margin-top:88px;height:18px;background:rgba(236,228,210,.10)}
+  .g-range{position:absolute;left:50.0%;width:45.9%;top:0;bottom:0;background:linear-gradient(90deg,rgba(242,166,58,.45),var(--amber))}
+  .g-mark{position:absolute;top:-24px;width:3px;height:66px;background:var(--bone)}
+  .g-mark.m1{left:50.0%}
+  .g-mark.m2{left:95.9%;background:var(--amber);box-shadow:0 0 0 6px rgba(242,166,58,.18)}
+  .g-val{position:absolute;top:-62px;font-family:var(--din);font-weight:700;font-size:40px;letter-spacing:.01em;white-space:nowrap}
+  .g-val.v1{left:50.0%;transform:translateX(-14%)}
+  .g-val.v2{left:95.9%;transform:translateX(-100%);color:var(--amber)}
+  .g-ticks{position:relative;height:36px;margin-top:16px}
+  .g-ticks span{position:absolute;top:0;font-family:var(--mono);font-size:22px;color:var(--dim);transform:translateX(-50%)}
+  .g-ticks span:first-child{transform:none}
+
+  /* 霸王龙剪影（CC0） */
+  .hero-trex{position:absolute;left:20px;top:1150px;width:1040px;height:354px;z-index:1}
+  .hero-trex .trex{width:100%;height:100%;opacity:.96}
+  .trex-note{position:absolute;left:72px;right:72px;top:1626px;z-index:2;display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:20px;letter-spacing:.14em;color:var(--dim)}
+
+  /* 字幕样式预览 */
+  .cap{position:absolute;left:110px;right:110px;bottom:128px;z-index:4;text-align:center;
+    font-size:38px;font-weight:700;letter-spacing:.05em;color:var(--bone);
+    background:rgba(12,19,16,.72);border:1px solid var(--line);padding:20px 28px}
+  .cap em{font-style:normal;color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="ruler-l"></div><div class="ruler-r"></div>
+
+  <div class="top">
+    <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+    <span>霸王龙体检报告 <span class="dot">●</span></span>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">01 · 咬合力 BITE FORCE</div>
+    <div class="bignum"><span class="n">3.5</span><span class="u">吨</span></div>
+    <div class="hookline">一口，<em>咬碎骨头</em></div>
+    <div class="sub">成年霸王龙最大咬合力估计 <b>18,014 – 34,522 N</b></div>
+  </div>
+
+  <div class="gauge">
+    <div class="g-title"><span>EST. BITE FORCE · 成年个体</span><span>单位：牛顿 N</span></div>
+    <div class="g-track">
+      <div class="g-range"></div>
+      <div class="g-mark m1"></div>
+      <div class="g-val v1">18,014</div>
+      <div class="g-mark m2"></div>
+      <div class="g-val v2">34,522 N</div>
+    </div>
+    <div class="g-ticks">
+      <span style="left:0%">0</span>
+      <span style="left:27.8%">10,000</span>
+      <span style="left:55.6%">20,000</span>
+      <span style="left:83.3%">30,000</span>
+      <span style="left:auto;right:0;transform:none;color:var(--dim)">36,000</span>
+    </div>
+  </div>
+
+  <div class="hero-trex"><div class="trex"></div></div>
+  <div class="trex-note"><span>侧面剪影 · 比例示意</span><span>CC BY 4.0 · WIKIMEDIA COMMONS</span></div>
+
+  <div class="cap">三吨——这是它<em>一口</em>咬下去的力量。</div>
+
+  <div class="foot">
+    <span class="pg">FRAME <b>01</b> / 09</span>
+    <span>咬合力仪表冲顶 → 剪影出现</span>
+    <span>1080 × 1920 · 30 FPS</span>
+  </div>
+</div>
+</body>
+</html>

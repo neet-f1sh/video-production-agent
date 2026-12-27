@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Frame 06 — 小短手</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .head{position:relative;z-index:2;margin-top:62px}
+  .hl{margin-top:28px;font-size:104px;font-weight:900;letter-spacing:.05em;line-height:1.08}
+  .hl em{font-style:normal;color:var(--amber)}
+  .stat{position:relative;z-index:2;margin-top:34px}
+  .stat .num{font-family:var(--din);font-weight:700;font-size:176px;line-height:.84;color:var(--amber);letter-spacing:-.02em;white-space:nowrap}
+  .stat .txt{margin-top:16px;display:flex;align-items:baseline;gap:18px}
+  .stat .txt b{font-size:38px;font-weight:800;letter-spacing:.03em}
+  .stat .txt small{font-family:var(--mono);font-size:20px;letter-spacing:.14em;color:var(--muted)}
+
+  /* 剪影 + 前肢标注（剪影原点 (10,40)，1000×355） */
+  .stage{position:relative;z-index:2;margin-top:0;height:600px}
+  .stage .trex{position:absolute;left:10px;top:40px;width:1000px;height:355px}
+  .stage .ground{position:absolute;left:0;right:0;top:404px;border-top:1px dashed var(--line2)}
+  .arm-ring{position:absolute;left:744px;top:196px;width:92px;height:92px;border-radius:50%;border:3px solid var(--amber);background:rgba(242,166,58,.10)}
+  .arm-ring::before{content:"";position:absolute;inset:26px;border-radius:50%;border:3px solid var(--amber)}
+  .leader{position:absolute;left:789px;top:288px;width:2px;height:212px;background:var(--amber)}
+  .arm-tag{position:absolute;left:690px;top:500px}
+  .arm-tag b{font-family:var(--din);font-size:60px;font-weight:700;color:var(--amber);letter-spacing:-.01em;display:block;line-height:1}
+  .arm-tag small{display:block;font-family:var(--mono);font-size:20px;letter-spacing:.12em;color:var(--muted);margin-top:8px;white-space:nowrap}
+
+  /* 三问号 */
+  .qs{position:relative;z-index:2;display:flex;gap:18px;margin-top:10px;align-items:center;flex-wrap:wrap}
+  .q{font-size:34px;font-weight:700;letter-spacing:.04em;padding:14px 24px;border:1px solid var(--line2);color:var(--bone)}
+  .q i{font-style:normal;font-family:var(--din);color:var(--amber);margin-right:10px}
+  .q.open{border-color:var(--amber);color:var(--amber)}
+  .note{position:relative;z-index:2;font-size:28px;color:var(--muted);margin-top:20px;letter-spacing:.03em;line-height:1.5}
+
+  .cap{position:absolute;left:110px;right:110px;bottom:128px;z-index:4;text-align:center;
+    font-size:38px;font-weight:700;letter-spacing:.05em;color:var(--bone);
+    background:rgba(12,19,16,.72);border:1px solid var(--line);padding:20px 28px}
+  .cap em{font-style:normal;color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="ruler-l"></div><div class="ruler-r"></div>
+
+  <div class="top">
+    <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+    <span>霸王龙体检报告 <span class="dot">●</span></span>
+  </div>
+
+  <div class="head">
+    <div class="eyebrow">06 · 前肢 FORELIMB</div>
+    <div class="hl">小短手，<em>力气不小</em></div>
+  </div>
+
+  <div class="stat">
+    <div class="num">≈200 kg</div>
+    <div class="txt">
+      <b>肱二头肌可提起的重量</b>
+      <small>ESTIMATED BICEPS LIFT · 估计值</small>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="trex"></div>
+    <div class="ground"></div>
+    <div class="arm-ring"></div>
+    <div class="leader"></div>
+    <div class="arm-tag"><b>≈ 1 m</b><small>前肢长度 FORELIMB</small></div>
+  </div>
+
+  <div class="qs">
+    <span class="q"><i>?</i>抓握猎物</span>
+    <span class="q"><i>?</i>撑起身子</span>
+    <span class="q"><i>?</i>求偶</span>
+    <span class="q open"><i>!</i>用途至今无定论</span>
+  </div>
+  <div class="note">前肢肌肉附着点发达，力量远超“摆设”。另有假说：争食时短手不易被同类咬伤。</div>
+
+  <div class="cap">但前肢肌肉发达，肱二头肌能提起<em>两百千克</em>。</div>
+
+  <div class="foot">
+    <span class="pg">FRAME <b>06</b> / 09</span>
+    <span>镜头推近肩部 → 标尺与重量示意</span>
+    <span>1080 × 1920 · 30 FPS</span>
+  </div>
+</div>
+</body>
+</html>

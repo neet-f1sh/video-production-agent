@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Frame 02 — 身份档案</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .head{position:relative;z-index:2;margin-top:66px}
+  .sci{font-family:var(--din);font-weight:700;font-size:86px;letter-spacing:.01em;line-height:1}
+  .sci span{color:var(--amber)}
+  .cnname{display:block;margin-top:18px}
+  .cnname .big{display:block;font-size:104px;font-weight:900;letter-spacing:.08em;line-height:1.06}
+  .cnname .mean{display:block;font-family:var(--mono);font-size:23px;letter-spacing:.18em;color:var(--muted);margin-top:12px}
+  .cnname .mean b{color:var(--amber);font-weight:600}
+
+  /* 测量画板 */
+  .board{position:relative;z-index:2;margin-top:40px;height:560px;background:var(--panel);border:1px solid var(--line);overflow:hidden;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px),linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:52px 52px;}
+  .board .br{width:30px;height:30px}
+  .board-ruler{position:absolute;left:0;right:0;top:0;height:20px;
+    background:repeating-linear-gradient(90deg, var(--line2) 0 2px, transparent 2px 76px);border-bottom:1px solid var(--line)}
+  .span-note{position:absolute;right:26px;top:34px;text-align:right}
+  .span-note .num{font-family:var(--din);font-weight:700;font-size:100px;line-height:.9;color:var(--amber);letter-spacing:-.02em}
+  .span-note .lab{font-family:var(--mono);font-size:20px;letter-spacing:.16em;color:var(--muted);margin-top:8px}
+  .board .trex{position:absolute;left:26px;right:26px;top:174px;height:296px;width:auto;background:var(--bone)}
+  .scan{position:absolute;left:0;right:0;top:340px;height:2px;
+    background:linear-gradient(90deg,transparent,rgba(242,166,58,.9) 18%,rgba(242,166,58,.9) 82%,transparent)}
+  .scan::after{content:"SCAN · 01";position:absolute;left:20px;top:10px;font-family:var(--mono);font-size:20px;letter-spacing:.18em;color:var(--amber)}
+  .board .ground{position:absolute;left:26px;right:26px;bottom:90px;border-top:1px dashed var(--line2)}
+  .board .glabel{position:absolute;left:26px;bottom:50px;font-family:var(--mono);font-size:20px;letter-spacing:.16em;color:var(--dim)}
+
+  /* 数据格 */
+  .stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,1fr);margin-top:42px;column-gap:44px;row-gap:30px}
+  .cell{border-top:2px solid var(--line2);padding-top:18px}
+  .cell .lab{font-family:var(--mono);font-size:21px;letter-spacing:.16em;color:var(--muted)}
+  .cell .lab i{font-style:normal;color:var(--dim);margin-left:8px}
+  .cell .val{font-family:var(--din);font-weight:700;font-size:74px;line-height:1.05;margin-top:10px;letter-spacing:-.01em;white-space:nowrap}
+  .cell .val.cn{font-family:var(--cn);font-size:60px;font-weight:900;letter-spacing:.04em;padding-top:8px}
+  .cell .note{font-size:24px;color:var(--muted);margin-top:8px}
+  .cell.hl{border-top-color:var(--amber)}
+  .cell.hl .val{color:var(--amber)}
+
+  .cap{position:absolute;left:110px;right:110px;bottom:128px;z-index:4;text-align:center;
+    font-size:38px;font-weight:700;letter-spacing:.05em;color:var(--bone);
+    background:rgba(12,19,16,.72);border:1px solid var(--line);padding:20px 28px}
+  .cap em{font-style:normal;color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="ruler-l"></div><div class="ruler-r"></div>
+
+  <div class="top">
+    <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+    <span>霸王龙体检报告 <span class="dot">●</span></span>
+  </div>
+
+  <div class="head">
+    <div class="eyebrow">02 · 档案 IDENTITY</div>
+    <div class="sci" style="margin-top:34px">Tyrannosaurus <span>rex</span></div>
+    <div class="cnname">
+      <span class="big">暴君蜥蜴王</span>
+      <span class="mean">LATIN · <b>TYRANT LIZARD KING</b></span>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+    <div class="board-ruler"></div>
+    <div class="span-note"><div class="num">12 m</div><div class="lab">成年体长 · BODY LENGTH</div></div>
+    <div class="trex"></div>
+    <div class="scan"></div>
+    <div class="ground"></div>
+    <div class="glabel">侧面剪影 · 置于 52 px 测量网格 · 示意</div>
+  </div>
+
+  <div class="stats">
+    <div class="cell hl">
+      <div class="lab">体长 <i>LENGTH</i></div>
+      <div class="val">12 m</div>
+      <div class="note">成年个体</div>
+    </div>
+    <div class="cell">
+      <div class="lab">体重 <i>MASS</i></div>
+      <div class="val">6–8 t</div>
+      <div class="note">不同研究 5–10 t</div>
+    </div>
+    <div class="cell">
+      <div class="lab">年代 <i>AGE</i></div>
+      <div class="val">68–66 Ma</div>
+      <div class="note">晚白垩世末</div>
+    </div>
+    <div class="cell">
+      <div class="lab">地点 <i>LOCATION</i></div>
+      <div class="val cn">北美洲</div>
+      <div class="note">美国西部 · 加拿大</div>
+    </div>
+  </div>
+
+  <div class="cap">霸王龙，意思是<em>“暴君蜥蜴王”</em>。</div>
+
+  <div class="foot">
+    <span class="pg">FRAME <b>02</b> / 09</span>
+    <span>扫描线扫出全身 → 标签依次弹出</span>
+    <span>1080 × 1920 · 30 FPS</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<template>
+  <style>
+    @import url("compositions/shared.css");
+    #root{position:absolute;inset:0}
+    .head{position:relative;z-index:2;margin-top:62px}
+    .hl{margin-top:24px;font-size:104px;font-weight:900;letter-spacing:.05em;line-height:1.05}
+    .hero{position:relative;z-index:2;display:flex;align-items:flex-end;gap:26px;margin-top:12px}
+    .hero .num{font-family:var(--din);font-weight:700;font-size:280px;line-height:.82;letter-spacing:-.04em;color:var(--amber)}
+    .hero .side{padding-bottom:22px}
+    .hero .unit{font-family:var(--din);font-weight:700;font-size:76px;line-height:1;letter-spacing:.01em}
+    .hero .lab{font-family:var(--mono);font-size:22px;letter-spacing:.16em;color:var(--muted);margin-top:14px;white-space:nowrap}
+
+    .bars{position:relative;z-index:2;margin-top:38px}
+    .bar-row{display:flex;align-items:center;gap:22px;margin-top:20px}
+    .bar-row .who{flex:0 0 270px;font-size:34px;font-weight:900;letter-spacing:.04em;line-height:1.1}
+    .bar-row .who small{display:block;font-family:var(--mono);font-size:18px;font-weight:400;letter-spacing:.16em;color:var(--muted);margin-top:6px}
+    .bar-row .track{position:relative;flex:1;height:40px;background:rgba(236,228,210,.08)}
+    .bar-row .fill{position:absolute;left:0;top:0;bottom:0;background:rgba(236,228,210,.30)}
+    .bar-row .fill.w1{width:22.7%}
+    .bar-row .fill.w2{width:45.5%}
+    .bar-row .fill.w3{width:100%;background:linear-gradient(90deg,rgba(242,166,58,.55),var(--amber))}
+    .bar-row .val{flex:0 0 150px;text-align:right;font-family:var(--din);font-weight:700;font-size:46px;letter-spacing:-.01em;white-space:nowrap}
+    .bar-row .val small{font-family:var(--mono);font-size:20px;font-weight:400;color:var(--muted);margin-left:6px;letter-spacing:.06em}
+    .bar-row.hot .val{color:var(--amber)}
+
+    .runway{position:relative;z-index:2;margin-top:42px;height:500px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;
+      background:repeating-linear-gradient(90deg, transparent 0 92px, var(--line) 92px 94px)}
+    .runway .rl{position:absolute;top:16px;font-family:var(--mono);font-size:20px;letter-spacing:.16em;color:var(--dim)}
+    .runway .rl.l{left:4px}
+    .runway .rl.r{right:4px}
+    .runway .dash{position:absolute;left:0;right:0;top:392px;border-top:2px dashed var(--line2)}
+    .runner{position:absolute;left:0;top:118px;width:760px;height:260px;z-index:2}
+    .runner .trex{width:100%;height:100%;background:var(--bone);opacity:.95}
+    .runway .wake{position:absolute;left:0;top:330px;width:300px;height:2px;background:linear-gradient(90deg,rgba(242,166,58,.7),transparent);z-index:1}
+  </style>
+
+  <div id="root" data-composition-id="s05" data-width="1080" data-height="1920">
+    <div class="scene" data-layout-allow-safe-zone data-layout-allow-overflow>
+      <div class="ruler-l"></div><div class="ruler-r"></div>
+
+      <div class="top" data-layout-ignore>
+        <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+        <span>霸王龙体检报告 <span class="dot">●</span></span>
+      </div>
+
+      <div class="head">
+        <div class="eyebrow">05 · 速度 SPEED</div>
+        <div class="hl">它跑多快？</div>
+      </div>
+
+      <div class="hero">
+        <div class="num">22</div>
+        <div class="side">
+          <div class="unit">km/h</div>
+          <div class="lab" data-layout-ignore>估计最高速度 · ESTIMATED</div>
+        </div>
+      </div>
+
+      <div class="bars">
+        <div class="bar-row">
+          <div class="who">步行<small data-layout-ignore>HUMAN · WALK</small></div>
+          <div class="track"><div class="fill w1"></div></div>
+          <div class="val">5<small data-layout-ignore>km/h</small></div>
+        </div>
+        <div class="bar-row">
+          <div class="who">慢跑<small data-layout-ignore>HUMAN · JOG</small></div>
+          <div class="track"><div class="fill w2"></div></div>
+          <div class="val">10<small data-layout-ignore>km/h</small></div>
+        </div>
+        <div class="bar-row hot">
+          <div class="who">霸王龙<small data-layout-ignore>T. REX · EST.</small></div>
+          <div class="track"><div class="fill w3"></div></div>
+          <div class="val">22<small data-layout-ignore>km/h</small></div>
+        </div>
+      </div>
+
+      <div class="runway">
+        <div class="rl l" data-layout-ignore>START · 0 m</div>
+        <div class="rl r" data-layout-ignore>跑道示意 · 非等比例</div>
+        <div class="runner" data-layout-allow-overflow><div class="trex"></div></div>
+        <div class="wake"></div>
+        <div class="dash"></div>
+      </div>
+
+      <div class="cap">
+        <div class="cue">它跑多快？大概每小时<em>二十二公里</em>。</div>
+        <div class="cue">比人慢跑快，可<em>远没有电影里那么夸张</em>。</div>
+      </div>
+
+      <div class="foot" data-layout-ignore>
+        <span class="pg">FRAME <b>05</b> / 09</span>
+        <span>对比条拉长 → 剪影跑过跑道</span>
+        <span>1080 × 1920 · 30 FPS</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = gsap.utils.toArray(".cue");
+    const rows = gsap.utils.toArray(".bar-row");
+    const fills = gsap.utils.toArray(".fill");
+    gsap.set(cues, { autoAlpha: 0 });
+
+    tl.fromTo(".eyebrow", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.08);
+    tl.fromTo(".hl", { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.16);
+    tl.fromTo(".hero .num", { autoAlpha: 0, y: 60, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: "power4.out" }, 0.4);
+    tl.fromTo(".hero .side", { autoAlpha: 0, x: 26 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.62);
+
+    rows.forEach((row, i) => {
+      const at = 1.15 + i * 0.55;
+      tl.fromTo(row, { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "power2.out" }, at);
+      tl.fromTo(fills[i], { scaleX: 0 }, { scaleX: 1, duration: i === 2 ? 1.05 : 0.7, ease: "power2.out", transformOrigin: "left center" }, at + 0.12);
+    });
+    tl.fromTo(".bar-row.hot .val", { scale: 0.86 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "right center" }, 2.55);
+
+    // 剪影匀速跑过跑道，尾迹跟随
+    tl.fromTo(".runner", { x: -740 }, { x: 188, duration: 7.35, ease: "none" }, 0.25);
+    tl.fromTo(".wake", { x: 40, autoAlpha: 0.9 }, { x: 568, duration: 7.35, ease: "none" }, 0.25);
+
+    tl.fromTo(cues[0], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 0.4);
+    tl.to(cues[0], { autoAlpha: 0, duration: 0.18 }, 3.6);
+    tl.fromTo(cues[1], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 3.8);
+    tl.to(cues[1], { autoAlpha: 0, duration: 0.2 }, 7.55);
+
+    window.__timelines["s05"] = tl;
+    tl.seek(0);
+  </script>
+</template>

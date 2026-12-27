@@ -1,0 +1,178 @@
+<template>
+  <style>
+    @import url("compositions/shared.css");
+    #root{position:absolute;inset:0}
+    .head{position:relative;z-index:2;margin-top:54px}
+    .hl{margin-top:22px;font-size:90px;font-weight:900;letter-spacing:.03em;line-height:1.08;white-space:nowrap}
+    .hl em{font-style:normal;font-family:var(--din);font-weight:700;font-size:104px;color:var(--amber);letter-spacing:-.01em}
+
+    .pa{position:relative;z-index:2;margin-top:28px;height:544px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+    .pa .br{width:28px;height:28px}
+    .plabel{position:absolute;left:26px;top:18px;font-family:var(--mono);font-size:20px;letter-spacing:.16em;color:var(--muted)}
+    .rings{position:absolute;left:30px;top:76px;width:420px;height:342px}
+    .age-ring{position:absolute;left:0;width:100%;height:5px;border-radius:3px;background:rgba(236,228,210,.55)}
+    .spine{position:absolute;left:452px;top:76px;width:2px;height:342px;background:var(--line2)}
+    .age-axis{position:absolute;left:30px;top:434px;width:420px;height:26px}
+    .age-axis span{position:absolute;top:0;font-family:var(--mono);font-size:19px;color:var(--dim);transform:translateX(-50%);white-space:nowrap}
+    .age-axis span:first-child{transform:none}
+    .age-axis span:last-child{transform:translateX(-100%)}
+    .axis-line{position:absolute;left:30px;top:428px;width:420px;border-top:1px solid var(--line2)}
+
+    .cnt-wrap{position:absolute;left:482px;top:118px;right:30px}
+    .cnt-line{display:flex;align-items:baseline;gap:10px;line-height:.9}
+    .cnt-num{font-family:var(--din);font-weight:700;font-size:168px;color:var(--amber);letter-spacing:-.02em}
+    .cnt-unit{font-size:48px;font-weight:900}
+    .cnt-sub{font-size:28px;color:var(--muted);margin-top:14px;line-height:1.4}
+    .cnt-range{display:inline-block;margin-top:20px;font-family:var(--mono);font-size:28px;letter-spacing:.1em;color:var(--bone);border:1px solid var(--amber);padding:8px 16px}
+    .cnt-range b{color:var(--amber)}
+
+    .pb{position:relative;z-index:2;margin-top:24px;height:430px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+    .pb .br{width:28px;height:28px}
+    .thermo{position:absolute;left:34px;top:62px}
+    .tinfo{position:absolute;left:216px;top:66px;right:30px}
+    .tinfo .big{display:flex;align-items:baseline;gap:6px;line-height:.9;white-space:nowrap}
+    .tinfo .big .tn{font-family:var(--din);font-weight:700;font-size:118px;color:var(--amber);letter-spacing:-.02em}
+    .tinfo .big .tu{font-family:var(--din);font-weight:700;font-size:60px;color:var(--amber)}
+    .tinfo .t1{font-size:32px;font-weight:900;margin-top:26px;line-height:1.35}
+    .tinfo .t1 span{color:var(--amber)}
+    .tinfo .t2{font-size:28px;color:var(--muted);margin-top:10px;line-height:1.45}
+    .tinfo .t3{font-family:var(--mono);font-size:19px;letter-spacing:.1em;color:var(--dim);margin-top:16px;line-height:1.5}
+  </style>
+
+  <div id="root" data-composition-id="s07" data-width="1080" data-height="1920">
+    <div class="scene" data-layout-allow-safe-zone data-layout-allow-overflow>
+      <div class="ruler-l"></div><div class="ruler-r"></div>
+
+      <div class="top" data-layout-ignore>
+        <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+        <span>霸王龙体检报告 <span class="dot">●</span></span>
+      </div>
+
+      <div class="head">
+        <div class="eyebrow">07 · 生长与体温 GROWTH</div>
+        <div class="hl">长到 <em>38</em> 岁才成年</div>
+      </div>
+
+      <div class="pa">
+        <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+        <div class="plabel" data-layout-ignore>A · 骨龄 GROWTH RINGS</div>
+        <div class="rings" id="rings"></div>
+        <div class="spine"></div>
+        <div class="axis-line"></div>
+        <div class="age-axis" data-layout-ignore>
+          <span style="left:0%">0</span>
+          <span style="left:25%">10</span>
+          <span style="left:50%">20</span>
+          <span style="left:75%">30</span>
+          <span style="left:100%">40 岁</span>
+        </div>
+        <div class="cnt-wrap">
+          <div class="cnt-line"><span class="cnt-num" id="age">0</span><span class="cnt-unit">岁</span></div>
+          <div class="cnt-sub">按骨龄估计的死亡年龄<br />每一条细环，代表一年</div>
+          <div class="cnt-range">成年 <b>35–40 岁</b></div>
+        </div>
+      </div>
+
+      <div class="pb">
+        <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+        <div class="plabel" data-layout-ignore>B · 体温 BODY TEMP</div>
+        <svg class="thermo" viewBox="0 0 170 345" width="170" height="345" aria-hidden="true">
+          <rect id="merc" x="52" y="32" width="16" height="268" rx="8" fill="#f2a63a" />
+          <circle cx="60" cy="316" r="26" fill="#f2a63a" />
+          <rect x="46" y="18" width="28" height="292" rx="14" fill="none" stroke="#ece4d2" stroke-width="4" />
+          <circle cx="60" cy="316" r="28" fill="none" stroke="#ece4d2" stroke-width="4" />
+          <g stroke="#8b988d" stroke-width="2">
+            <line x1="82" y1="300" x2="94" y2="300" />
+            <line x1="82" y1="239.1" x2="94" y2="239.1" />
+            <line x1="82" y1="178.2" x2="94" y2="178.2" />
+            <line x1="82" y1="117.3" x2="94" y2="117.3" />
+            <line x1="82" y1="56.4" x2="94" y2="56.4" />
+          </g>
+          <g font-family="Consolas, monospace" font-size="19" fill="#8b988d">
+            <text data-layout-ignore x="102" y="306">20</text>
+            <text data-layout-ignore x="102" y="245">25</text>
+            <text data-layout-ignore x="102" y="184">30</text>
+            <text data-layout-ignore x="102" y="123">35</text>
+            <text data-layout-ignore x="102" y="62">40</text>
+          </g>
+        </svg>
+        <div class="tinfo">
+          <div class="big"><span class="tn" id="temp">≈20</span><span class="tu">°C</span></div>
+          <div class="t1">牙齿釉质里的化学信号 → <span>可能是恒温动物</span></div>
+          <div class="t2" data-layout-ignore>体温不随外界冷暖大起大落，<br />像今天的温血动物。</div>
+          <div class="t3" data-layout-ignore>2025 年研究 · 牙齿釉质同位素测温</div>
+        </div>
+      </div>
+
+      <div class="cap">
+        <div class="cue">新研究说，它得长到<em>三十五到四十岁</em>才算成年；</div>
+        <div class="cue">牙齿里的化学信号还暗示，它可能是<em>恒温</em>的。</div>
+        <div class="cue">体温大约保持在<em>三十六度</em>。</div>
+      </div>
+
+      <div class="foot" data-layout-ignore>
+        <span class="pg">FRAME <b>07</b> / 09</span>
+        <span>骨龄细环长出 → 温度计升到 36</span>
+        <span>1080 × 1920 · 30 FPS</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = gsap.utils.toArray(".cue");
+    gsap.set(cues, { autoAlpha: 0 });
+
+    // 生成 38 条骨龄细环
+    const ringsBox = document.getElementById("rings");
+    for (let i = 0; i < 38; i++) {
+      const r = document.createElement("div");
+      r.className = "age-ring";
+      r.style.bottom = (i * 9) + "px";
+      r.style.background = i >= 34 ? "rgba(242,166,58,.85)" : "rgba(236,228,210,.55)";
+      r.style.width = (93 + i * 0.18) + "%";
+      ringsBox.appendChild(r);
+    }
+    const rings = gsap.utils.toArray(".age-ring");
+
+    tl.fromTo(".eyebrow", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.08);
+    tl.fromTo(".hl", { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.18);
+
+    tl.fromTo(".pa", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.5);
+    rings.forEach((r, i) => {
+      tl.fromTo(r, { scaleX: 0 }, { scaleX: 1, duration: 0.34, ease: "power2.out", transformOrigin: "left center" }, 1.4 + i * 0.11);
+    });
+    const ageEl = document.getElementById("age");
+    const c1 = { v: 0 };
+    tl.to(c1, {
+      v: 38, duration: 4.1, ease: "none",
+      onUpdate: () => { ageEl.textContent = Math.round(c1.v); }
+    }, 1.45);
+    tl.fromTo(".cnt-range", { autoAlpha: 0, scale: 0.84 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "left center" }, 5.9);
+
+    tl.fromTo(".pb", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" }, 5.35);
+    tl.fromTo("#merc", { scaleY: 0.06 }, { scaleY: 0.857, duration: 2.9, ease: "power2.out", transformOrigin: "50% 100%" }, 5.9);
+    const tempEl = document.getElementById("temp");
+    const c2 = { v: 20 };
+    tl.to(c2, {
+      v: 36, duration: 2.9, ease: "power2.out",
+      onUpdate: () => { tempEl.textContent = "≈" + Math.round(c2.v); }
+    }, 5.9);
+    tl.fromTo(".tinfo .t1", { autoAlpha: 0, x: 18 }, { autoAlpha: 1, x: 0, duration: 0.42, ease: "power2.out" }, 6.15);
+    tl.fromTo(".tinfo .t2", { autoAlpha: 0, x: 18 }, { autoAlpha: 1, x: 0, duration: 0.42, ease: "power2.out" }, 6.5);
+    tl.fromTo(".tinfo .t3", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.42 }, 7.2);
+
+    tl.to(".tinfo .big", { scale: 1.03, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 1, transformOrigin: "left center" }, 9.35);
+    tl.to(".pb", { y: -6, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 1 }, 9.35);
+
+    tl.fromTo(cues[0], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 0.35);
+    tl.to(cues[0], { autoAlpha: 0, duration: 0.18 }, 4.6);
+    tl.fromTo(cues[1], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 4.8);
+    tl.to(cues[1], { autoAlpha: 0, duration: 0.18 }, 8.6);
+    tl.fromTo(cues[2], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 8.8);
+    tl.to(cues[2], { autoAlpha: 0, duration: 0.2 }, 12.6);
+
+    window.__timelines["s07"] = tl;
+    tl.seek(0);
+  </script>
+</template>

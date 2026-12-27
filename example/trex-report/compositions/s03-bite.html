@@ -1,0 +1,121 @@
+<template>
+  <style>
+    @import url("compositions/shared.css");
+    #root{position:absolute;inset:0}
+    .head{position:relative;z-index:2;margin-top:62px}
+    .hl{display:flex;align-items:baseline;gap:16px;margin-top:28px;font-size:96px;font-weight:900;letter-spacing:.04em;line-height:1.05;white-space:nowrap}
+    .hl .num{font-family:var(--din);font-weight:700;font-size:118px;color:var(--amber);letter-spacing:-.02em}
+    .shot{position:relative;z-index:2;margin-top:34px;height:800px;background:#0a0f0c;border:1px solid var(--line);overflow:hidden}
+    .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+      filter:grayscale(1) contrast(1.14) brightness(.78) sepia(.5) saturate(1.35) hue-rotate(-10deg)}
+    .shot .lines{position:absolute;inset:0;z-index:2;opacity:.5;
+      background:repeating-linear-gradient(180deg, rgba(0,0,0,.35) 0 2px, transparent 2px 5px);
+      box-shadow:inset 0 0 160px rgba(12,19,16,.9)}
+    .shot .br{width:34px;height:34px}
+    .shot .tag{position:absolute;left:22px;top:20px;z-index:4;font-family:var(--mono);font-size:20px;letter-spacing:.16em;color:var(--muted)}
+    .callout{position:absolute;z-index:5;display:flex;align-items:center;gap:16px}
+    .callout .pt{flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 9px rgba(242,166,58,.22)}
+    .callout .lbl{background:rgba(12,19,16,.84);border:1px solid var(--line2);padding:10px 18px 12px;font-size:27px;font-weight:700;letter-spacing:.04em;line-height:1.3}
+    .callout .lbl small{display:block;font-family:var(--mono);font-size:18px;letter-spacing:.16em;color:var(--amber);margin-bottom:5px}
+    .callout.c1{left:40%;top:35%}
+    .callout.c2{left:22px;bottom:26px}
+    .rows{position:relative;z-index:2;margin-top:34px;display:flex;flex-direction:column;gap:20px}
+    .row{display:flex;gap:24px;align-items:baseline;border-top:1px solid var(--line);padding-top:16px}
+    .row .k{flex:0 0 104px;font-family:var(--mono);font-size:22px;letter-spacing:.12em;color:var(--amber)}
+    .row .v{font-size:30px;line-height:1.36;font-weight:700;color:var(--bone)}
+    .row .v b{font-family:var(--din);font-size:34px;color:var(--amber);font-weight:700}
+  </style>
+
+  <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
+    <div class="scene" data-layout-allow-safe-zone data-layout-allow-overflow>
+      <div class="ruler-l"></div><div class="ruler-r"></div>
+
+      <div class="top" data-layout-ignore>
+        <span><b>SPECIMEN FILE</b> · T-REX-001</span>
+        <span>霸王龙体检报告 <span class="dot">●</span></span>
+      </div>
+
+      <div class="head">
+        <div class="eyebrow">03 · 咬合 BITE</div>
+        <div class="hl"><span class="num" id="teeth">60</span><span>颗锯齿牙</span></div>
+      </div>
+
+      <div class="shot">
+        <img src="assets/skull_cast_cc0.jpg" alt="霸王龙头骨铸型" />
+        <div class="lines"></div>
+        <div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+        <div class="tag" data-layout-ignore>CAST · TYRANNOSAURUS REX SKULL · CC0</div>
+        <div class="callout c1">
+          <div class="pt"></div>
+          <div class="lbl"><small data-layout-ignore>TEETH</small>牙齿约 60 颗 · 锯齿状<br />最长约 30 cm</div>
+        </div>
+        <div class="callout c2">
+          <div class="pt"></div>
+          <div class="lbl"><small data-layout-ignore>BITE FORCE</small>下颌闭合 · 咬合力最高 34,522 N</div>
+        </div>
+      </div>
+
+      <div class="rows">
+        <div class="row">
+          <div class="k" data-layout-ignore>牙 · TEETH</div>
+          <div class="v">一生不断替换；咬住猎物时，露出的是<b>锯齿</b>状切面</div>
+        </div>
+        <div class="row">
+          <div class="k" data-layout-ignore>头骨 · SKULL</div>
+          <div class="v">鼻骨愈合、骨缝呈波浪 —— 分散咬合冲击，保护头骨</div>
+        </div>
+      </div>
+
+      <div class="cap">
+        <div class="cue">嘴里排着<em>六十来颗</em>锯齿牙。</div>
+        <div class="cue">咬合力最大时，接近<em>三万五千牛顿</em>。</div>
+        <div class="cue">头骨还自带减震：鼻骨愈合成一块，<br />咬得再狠也不散架。</div>
+      </div>
+
+      <div class="foot" data-layout-ignore>
+        <span class="pg">FRAME <b>03</b> / 09</span>
+        <span>牙齿计数 → 咬合力 → 头骨减震</span>
+        <span>1080 × 1920 · 30 FPS</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = gsap.utils.toArray(".cue");
+    gsap.set(cues, { autoAlpha: 0 });
+
+    tl.fromTo(".eyebrow", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.08);
+    tl.fromTo(".hl", { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+
+    // 60 计数动画
+    const counter = { v: 0 };
+    const teethEl = document.getElementById("teeth");
+    tl.to(counter, {
+      v: 60, duration: 0.9, ease: "power2.out",
+      onUpdate: () => { teethEl.textContent = Math.round(counter.v); }
+    }, 0.55);
+
+    tl.fromTo(".shot", { autoAlpha: 0, scale: 1.06 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 0.5);
+    tl.fromTo(".callout.c1", { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "power2.out" }, 1.55);
+    tl.fromTo(".callout.c2", { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: "power2.out" }, 4.4);
+
+    // 咬合力出现时镜头震动
+    tl.to(".shot", { keyframes: [{ x: -6 }, { x: 6 }, { x: -4 }, { x: 3 }, { x: 0 }], duration: 0.36, ease: "power1.out" }, 4.45);
+
+    tl.fromTo(".row:nth-child(1)", { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out" }, 6.6);
+    tl.fromTo(".row:nth-child(2)", { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out" }, 8.2);
+
+    tl.to(".shot", { scale: 1.035, duration: 5.0, ease: "none" }, 8.0);
+
+    tl.fromTo(cues[0], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 0.35);
+    tl.to(cues[0], { autoAlpha: 0, duration: 0.18 }, 4.0);
+    tl.fromTo(cues[1], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 4.2);
+    tl.to(cues[1], { autoAlpha: 0, duration: 0.18 }, 7.7);
+    tl.fromTo(cues[2], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false }, 7.9);
+    tl.to(cues[2], { autoAlpha: 0, duration: 0.2 }, 12.6);
+
+    window.__timelines["s03"] = tl;
+    tl.seek(0);
+  </script>
+</template>
